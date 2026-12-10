@@ -302,7 +302,52 @@ button.ag-i{cursor:pointer}button.ag-i:focus-visible{outline:3px solid var(--mel
 .son-nu .val{display:inline-block;background:#fff;border:2px solid #820ad1;border-radius:8px;padding:0 8px;font:700 14px var(--mono);color:#6a08ad}
 .son-nu .nota{margin:12px 0 0;font-size:12.5px;color:var(--muted)}
 .menu-i[data-ir=sonhos] .ic{background:#f6d7a8}
-.son-escolha{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.son-escolha{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.son-card.breve{opacity:.55}
+/* Sonho CNH da Valesca */
+.cnh-hero{padding:18px;display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:12px;align-items:center}
+.cnh-hero .big{font-size:clamp(36px,10vw,50px)}
+.cnh-hero .sub{margin:6px 0 0;font-size:14px;font-weight:700}.cnh-hero .sub span{color:var(--muted);font-weight:400}
+.cnh-cat{font:800 12px/1.2 var(--display);text-align:center;border:3px solid var(--marinho);border-radius:12px;background:#fff;padding:8px 4px}
+.cnh-cat b{display:block;font-size:34px;line-height:1}.cnh-cat small{font:600 11px var(--body);color:var(--muted)}
+.cnh-estrada{grid-column:1/-1;position:relative;height:44px;background:#2b3245;border:2.5px solid var(--marinho);border-radius:10px;overflow:hidden}
+.cnh-estrada::before{content:"";position:absolute;left:8px;right:8px;top:19px;height:3px;background:repeating-linear-gradient(90deg,#f2b84b 0 14px,transparent 14px 24px)}
+.cnh-estrada .carro{position:absolute;top:5px;width:48px;height:30px;margin-left:-24px;transition:left 1s cubic-bezier(.2,.8,.2,1)}
+.cnh-estrada .fim{position:absolute;right:6px;top:10px;width:20px;height:22px}
+.cnh-tri{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cnh-tri div{border:2.5px solid var(--marinho);border-radius:12px;padding:6px 9px;background:#fff}
+.cnh-tri small{display:block;font:700 10.5px var(--body);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}.cnh-tri b{font:800 18px var(--display)}
+.cnh-prazo{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted)}.cnh-prazo b{color:var(--marinho)}.cnh-prazo .alerta{color:#b3404a;font-weight:700}
+.cnh-prox{background:#fff1dc}
+.cnh-prox .l{display:flex;gap:12px;align-items:center}
+.cnh-prox .ico{width:46px;height:46px;border-radius:12px;border:2.5px solid var(--marinho);background:var(--mel);display:grid;place-items:center;flex:none;font:800 20px var(--display)}
+.cnh-prox p{margin:0}.cnh-prox small{display:block;color:var(--muted);font-size:13px}
+.cnh-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cnh-bloco{font:800 12.5px var(--display);color:var(--caju-esc);margin:14px 0 2px;text-transform:uppercase;letter-spacing:.05em}
+.cnh-bloco:first-of-type{margin-top:0}
+.cnh-et{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 0;border-bottom:1.5px dashed var(--tracejado);font-size:14.5px}
+.cnh-ck{all:unset;box-sizing:border-box;cursor:pointer;width:28px;height:28px;border-radius:50%;border:2.5px solid var(--marinho);display:grid;place-items:center;font:800 13px var(--display);background:var(--papel)}
+.cnh-ck:focus-visible{outline:3px solid var(--mel);outline-offset:2px}
+.cnh-et.ok .cnh-ck{background:var(--mel)}.cnh-et.ok .t{color:var(--muted)}
+.cnh-et.agora .cnh-ck{background:var(--caju);color:#fff}.cnh-et.agora .t{font-weight:800}
+.cnh-et small{display:block;font-size:12.5px;color:var(--muted);font-weight:400}
+.cnh-et .v{font:600 12.5px var(--mono);text-align:right;white-space:nowrap}.cnh-et .v i{display:block;font-style:normal;color:var(--muted);font-size:11px}
+.cnh-orc .row{display:grid;grid-template-columns:minmax(0,1fr) 82px 82px;gap:6px;font-size:13.5px;padding:5px 0;border-bottom:1.5px dashed var(--tracejado);align-items:center}
+.cnh-orc .row span:not(:first-child){font:600 12.5px var(--mono);text-align:right}
+.cnh-orc .row.h span{font:700 11px var(--body);color:var(--muted);text-transform:uppercase}
+.cnh-orc .row.tot{font-weight:800;border:0}
+.cnh-orc .row input{font:600 14px var(--mono);padding:4px 6px;border-radius:8px;text-align:right}
+.cnh-orc .over{color:#b3404a}
+.cnh-barra{display:flex;height:22px;border:2.5px solid var(--marinho);border-radius:10px;overflow:hidden;background:var(--creme);margin-top:10px}
+.cnh-barra b{display:block;height:100%;transition:width .8s ease}.cnh-barra b+b{border-left:2.5px solid var(--marinho)}
+.cnh-gasto{display:grid;grid-template-columns:52px minmax(0,1fr) auto 30px;gap:8px;align-items:center;padding:7px 0;border-bottom:1.5px dashed var(--tracejado);font-size:14px}
+.cnh-gasto .d{font:600 12px/1.25 var(--mono);color:var(--muted)}.cnh-gasto small{display:block;font-size:12px;color:var(--muted)}
+.cnh-gasto .v{font:600 13px var(--mono);white-space:nowrap}
+.cnh-gasto.espera{opacity:.75}
+.cnh-cad .it{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:6px 0;border-bottom:1.5px dashed var(--tracejado);font-size:14px}
+.cnh-cad .it span:last-child{font-weight:700;text-align:right}
+.cnh-como{display:flex;gap:8px;flex-wrap:wrap}.cnh-como button{text-transform:none;font-size:13.5px;padding:5px 11px}
+.son-form .cnh-check{display:flex;flex-direction:row;gap:10px;align-items:center;font-size:14px;color:var(--marinho)}.son-form .cnh-check input{flex:none;width:20px;height:20px;margin:0;padding:0}
 .son-card{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--papel);border:3px solid var(--marinho);border-radius:18px;box-shadow:4px 4px 0 var(--marinho)}
 .son-card:focus-visible{outline:3px solid var(--mel);outline-offset:3px}
 .son-card[aria-pressed="true"]{background:var(--mel)}
@@ -377,7 +422,7 @@ button.ag-i{cursor:pointer}button.ag-i:focus-visible{outline:3px solid var(--mel
 .son-festa{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:6;width:min(420px,calc(100% - 32px));background:var(--papel);border:3px solid var(--marinho);border-radius:16px;box-shadow:5px 5px 0 var(--marinho);padding:12px 14px;display:flex;gap:12px;align-items:center;font-weight:700;font-size:14px;transition:opacity .3s,transform .3s;pointer-events:none}
 .son-festa.on{opacity:1;transform:translate(-50%,0)}
 .son-festa svg{width:40px;height:37px;flex:none}
-@media (max-width:520px){.son-hero{grid-template-columns:minmax(0,1fr) 96px}.son-casa{width:96px}.son-prev{grid-template-columns:1fr 1fr}.son-prev div:last-child{grid-column:1/-1}.son-comb{grid-template-columns:1fr}}
+@media (max-width:520px){.son-escolha{gap:8px}.son-card{flex-direction:column;text-align:center;gap:4px;padding:10px 6px}.son-card b{font-size:15px}.son-card small{font-size:11.5px}.son-card svg.ic2{width:36px;height:36px}.cnh-hero{grid-template-columns:minmax(0,1fr) 84px}.cnh-orc .row{grid-template-columns:minmax(0,1fr) 72px 72px}.son-hero{grid-template-columns:minmax(0,1fr) 96px}.son-casa{width:96px}.son-prev{grid-template-columns:1fr 1fr}.son-prev div:last-child{grid-column:1/-1}.son-comb{grid-template-columns:1fr}}
 
 /* Cadeados */
 .locked{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -691,6 +736,19 @@ body.escuro .abas button[aria-pressed="true"]{background:var(--e-card2);color:va
       </div>
       <p class="e-rodape" id="sonRodape" style="text-align:center;color:var(--muted);font-size:12.5px;margin:0"></p>
     </div>
+    <div class="vis" id="sonCnh" hidden>
+      <div class="carregando" id="cnhCarregando">Abrindo a jornada da CNH…</div>
+      <div class="vis" id="cnhCorpo" hidden>
+        <section class="panel cnh-hero" id="cnhHero"></section>
+        <section class="panel lista cnh-prox" id="cnhProx"></section>
+        <section class="panel lista" id="cnhLancarCard" hidden><h2>Lançar um gasto da CNH</h2><div id="cnhLancar"></div></section>
+        <section class="panel lista"><h2>O caminho</h2><div id="cnhCaminho"></div><p class="explica" style="margin:10px 0 0">Toque no círculo para marcar ou desmarcar uma etapa.</p></section>
+        <section class="panel lista cnh-orc" id="cnhOrc"></section>
+        <section class="panel lista" id="cnhGastos"></section>
+        <section class="panel lista cnh-cad" id="cnhCad"></section>
+        <p class="e-rodape" style="text-align:center;color:var(--muted);font-size:12.5px;margin:0">Taxas de 2026 do Detran-SP: confira no site antes de pagar. O que passa no cartão divide 50/50 como as compras do casal.</p>
+      </div>
+    </div>
   </div>
   <div class="vis" id="visSaude" hidden>
     <div class="e-meses s-pessoas" id="sauPessoas" role="group" aria-label="De quem"></div>
@@ -747,7 +805,7 @@ function chamar(fn, args) {
 function servidor(ok, falha) {
   var erro = falha || function (e) { mostrarLogin('Deu erro: ' + (e && e.message ? e.message : e), true); };
   var api = {};
-  ['entrar', 'sair', 'dados', 'marcarPago', 'editarLancamento', 'buscarCompras', 'votarLimites', 'registrarPush', 'saude', 'saudeSalvar', 'saudeApagar', 'agenda', 'agendaSalvar', 'agendaApagar', 'sonhos', 'sonhosAportar', 'sonhosApagar', 'sonhosCombinar', 'situacao', 'repassar', 'atualizarPessoal', 'classificarExtrato'].forEach(function (fn) {
+  ['entrar', 'sair', 'dados', 'marcarPago', 'editarLancamento', 'buscarCompras', 'votarLimites', 'registrarPush', 'saude', 'saudeSalvar', 'saudeApagar', 'agenda', 'agendaSalvar', 'agendaApagar', 'sonhos', 'sonhosAportar', 'sonhosApagar', 'sonhosCombinar', 'cnh', 'cnhEtapa', 'cnhLancar', 'cnhApagar', 'cnhSalvar', 'situacao', 'repassar', 'atualizarPessoal', 'classificarExtrato'].forEach(function (fn) {
     api[fn] = function () { chamar(fn, Array.prototype.slice.call(arguments)).then(ok, erro); };
   });
   return api;
@@ -1358,7 +1416,7 @@ function desenharInicio() {
   $('menu').innerHTML = item('casal', 'Financeiro', fin, finSub, apertado > 0) +
     (estado.temSaude ? item('saude', 'Saúde', saTxt, saSub, H && (H.atrasados > 0 || (H.parceiro && H.parceiro.length > 0))) : '') +
     (estado.temAgenda ? item('agenda', 'Agenda', agTxt, agSub, A && A.hoje > 0) : '') +
-    (estado.temSonhos ? item('sonhos', 'Sonhos', Sn ? 'Casa: ' + brl(Sn.total) + ' guardados · ' + Math.floor(Sn.pct * 100) + '% da entrada' : 'A casa de vocês, passo a passo', Sn && Sn.noMes ? brl(Sn.noMes) + ' guardados este mês · carro ainda trancado' : 'Carro ainda trancado', false) : '') +
+    (estado.temSonhos ? item('sonhos', 'Sonhos', Sn ? 'Casa: ' + brl(Sn.total) + ' guardados · ' + Math.floor(Sn.pct * 100) + '% da entrada' : 'A casa de vocês, passo a passo', [Sn && Sn.noMes ? brl(Sn.noMes) + ' guardados este mês' : '', Sn && Sn.cnh ? (Sn.cnh.ppd ? 'CNH da Valesca: tirou!' : 'CNH da Valesca: ' + Sn.cnh.feitas + ' de ' + Sn.cnh.total + ' etapas') : '', !(Sn && Sn.cnh) ? 'carro ainda trancado' : ''].filter(Boolean).join(' · ').replace(/^./, function (x) { return x.toUpperCase(); }), false) : '') +
     (souAlex() ? item('meu', 'Minha situação', 'Sua planilha pessoal, mês a mês', 'Só você vê esta parte', false) : '');
 }
 $('menu').addEventListener('click', function (ev) { var b = ev.target.closest('[data-ir]'); if (b) { trocarAba(b.dataset.ir); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
@@ -1463,13 +1521,23 @@ $('visAgenda').addEventListener('submit', function (ev) {
 /* ---------- Sonhos: casa (e o carro, ainda trancado) ---------- */
 var SON_COR = { alex: '#1f2a44', valesca: '#e8892f' };
 var SON_NOME = { alex: 'Alex', valesca: 'Valesca' };
-var son = { dados: null, pedido: 0, aba: 'progresso', meta: 'base', sim: 200, filtro: 'todos', apagar: null, combEdit: false, erro: '' };
+var son = { dados: null, pedido: 0, sonho: 'casa', aba: 'progresso', meta: 'base', sim: 200, filtro: 'todos', apagar: null, combEdit: false, erro: '' };
 var SON_ICO_CASA = '<svg class="ic2" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 21 22 8l16 13" fill="none" stroke="#1f2a44" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 19v17h24V19" fill="#fffaf2" stroke="#1f2a44" stroke-width="3" stroke-linejoin="round"/><rect x="18.5" y="25" width="7" height="11" fill="#e8892f" stroke="#1f2a44" stroke-width="2.5"/></svg>';
+var SON_ICO_CNH = '<svg class="ic2" viewBox="0 0 44 44" aria-hidden="true"><rect x="4" y="9" width="36" height="26" rx="5" fill="#fffaf2" stroke="#1f2a44" stroke-width="3"/><path d="M4 15.5h36" stroke="#1f2a44" stroke-width="2.5"/><rect x="9" y="19.5" width="9" height="11" rx="2" fill="#bfe6ee" stroke="#1f2a44" stroke-width="2.2"/><path d="M22 22h13M22 27h9" stroke="#e8892f" stroke-width="3" stroke-linecap="round"/></svg>';
 var SON_ICO_CARRO = '<svg class="ic2" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 28v-5l4-8h22l5 8h1v5z" fill="#fffaf2" stroke="#1f2a44" stroke-width="3" stroke-linejoin="round"/><path d="M12 16h18l3 7H9z" fill="#bfe6ee" stroke="#1f2a44" stroke-width="2.5" stroke-linejoin="round"/><circle cx="13" cy="29" r="4" fill="#1f2a44"/><circle cx="31" cy="29" r="4" fill="#1f2a44"/></svg>';
 
+function temCnh() { return !!(estado.sonhos && estado.sonhos.cnh); }   // só aparece depois que o Cnh.gs estiver no Apps Script
+function mostrarSonho() {
+  var cnh = son.sonho === 'cnh';
+  $('sonCnh').hidden = !cnh;
+  if (cnh) { $('sonCorpo').hidden = true; $('sonCarregando').hidden = true; }
+  else { $('sonCorpo').hidden = !son.dados; $('sonCarregando').hidden = !!son.dados; }
+}
 function buscarSonhos() {
+  if (son.sonho === 'cnh' && !temCnh()) son.sonho = 'casa';
+  desenharEscolha(); mostrarSonho();
+  if (son.sonho === 'cnh') return buscarCnh();
   var pedido = ++son.pedido;
-  desenharEscolha();
   if (!son.dados) { $('sonCorpo').hidden = true; $('sonCarregando').hidden = false; $('sonCarregando').textContent = 'Abrindo os sonhos…'; }
   servidor(function (r) { if (pedido === son.pedido) receberSonhos(r); }, function (e) { if (pedido === son.pedido) $('sonCarregando').textContent = 'Deu erro: ' + (e && e.message ? e.message : e); }).sonhos(estado.token);
 }
@@ -1481,9 +1549,9 @@ function receberSonhos(r, depois) {
   }
   if (son.dados) estado.velho = true;
   son.dados = r; son.erro = ''; son.apagar = null; son.combEdit = false;
-  $('sonCarregando').hidden = true; $('sonCorpo').hidden = false;
+  mostrarSonho();
   var tot = sonTotais();
-  estado.sonhos = { total: tot.total, pct: tot.total / r.plano.base.entrada, noMes: tot.noMes };
+  estado.sonhos = { total: tot.total, pct: tot.total / r.plano.base.entrada, noMes: tot.noMes, cnh: estado.sonhos && estado.sonhos.cnh || null };
   desenharSonhos();
   if (depois) depois();
   conferirMarco();
@@ -1527,7 +1595,8 @@ function ganhoDe(valor, meta) {   // quanto tempo um valor guardado a mais adian
 /* desenho */
 function desenharEscolha() {
   var trancado = !(son.dados && son.dados.carroLiberado);
-  $('sonEscolha').innerHTML = '<button type="button" class="son-card" data-son="casa" aria-pressed="true">' + SON_ICO_CASA + '<span><b>Casa</b><small>Nosso cantinho</small></span></button>' +
+  $('sonEscolha').innerHTML = '<button type="button" class="son-card" data-son="casa" aria-pressed="' + (son.sonho === 'casa') + '">' + SON_ICO_CASA + '<span><b>Casa</b><small>Nosso cantinho</small></span></button>' +
+    '<button type="button" class="son-card' + (temCnh() ? '' : ' breve') + '" data-son="cnh" aria-pressed="' + (son.sonho === 'cnh') + '">' + SON_ICO_CNH + '<span><b>CNH</b><small>' + (temCnh() ? 'A primeira da Valesca' : 'Falta atualizar o app') + '</small></span></button>' +
     '<button type="button" class="son-card' + (trancado ? ' trancado' : '') + '" data-son="carro" aria-pressed="false">' + SON_ICO_CARRO +
     '<span><b>Carro</b><small>' + (trancado ? 'Ainda trancado' : 'Em breve') + '</small></span>' + (trancado ? PAD : '') +
     '<span class="bubble"><svg viewBox="0 0 120 110"><use href="#cajuhead"/><use href="#cajuface"/></svg><span>Esse sonho ainda tá trancado. Primeiro a casa, depois a gente sai passear.</span></span></button>';
@@ -1596,13 +1665,15 @@ function desenharNu() {   // só a Valesca vê: passo a passo para separar o apo
   el.innerHTML = '<div class="topo"><img src="' + SON_NU_LOGO + '" alt="Nubank"><div><h2>Sua caixinha do Nubank</h2><p>Guarde o aporte lá e lance aqui para o Alex ver.</p></div></div>' +
     '<p class="cap">Assim a sua caixinha deve aparecer no Nubank:</p>' +
     '<div class="cx" role="img" aria-label="Caixinha Casa nossa com ' + brl(sonTotais().valesca) + '"><span class="rot"><img src="' + SON_NU_LOGO + '" alt="">Caixinha</span><span class="nome">Casa nossa</span><span class="qtd">' + brl(sonTotais().valesca) + '</span><small>Tudo o que você já guardou para a casa</small></div>' +
-    '<p class="nota" style="margin:8px 0 0">Se o saldo da sua caixinha no Nubank estiver igual a este valor (ou um pouquinho maior, por causa do rendimento), está tudo certo. Se estiver menor, falta guardar ou lançar algum aporte.</p>'
+    '<p class="nota" style="margin:8px 0 0">Se o saldo da sua caixinha no Nubank estiver igual a este valor (ou um pouquinho maior, por causa do rendimento), está tudo certo. Se estiver menor, falta guardar ou lançar algum aporte.</p>' +
+    '';
 }
 function efeitoAporte() {
   var f = $('sonForm'); if (!f || !son.dados) return;
   var v = lerValor(f.elements.valor.value);
   
-  $('sonEfeito').textContent = v ? 'Esse aporte adianta a ' + minus(son.dados.plano[son.meta].nome) + ' em ' + tempoTxt(-ganhoDe(-v, son.meta)) + '.' : '';
+  var g = v ? -ganhoDe(-v, son.meta) : 0;   // só mostra quando o efeito é de pelo menos 1 mês: dias soltos desanimam
+  $('sonEfeito').textContent = g >= 1 ? 'Esse aporte adianta a ' + minus(son.dados.plano[son.meta].nome) + ' em ' + tempoTxt(g) + '.' : '';
 }
 function desenharSim() {
   var D = son.dados, P = D.plano, t = sonTotais(), op = [0, 100, 200, 300, 500];
@@ -1721,10 +1792,11 @@ $('visSonhos').addEventListener('click', function (ev) {
   } else return;
   desenharSonhos();
 });
-$('visSonhos').addEventListener('input', function (ev) { if (ev.target.name === 'valor') efeitoAporte(); });
+$('visSonhos').addEventListener('input', function (ev) { if (ev.target.name === 'valor' && !(ev.target.form && /^cnh/.test(ev.target.form.id))) efeitoAporte(); });
 $('visSonhos').addEventListener('submit', function (ev) {
   ev.preventDefault();
   var f = ev.target, b = f.querySelector('[type=submit]');
+  if (/^cnh/.test(f.id)) return;   // formulários da CNH têm o próprio tratamento
   if (f.id === 'sonCombForm') {
     b.disabled = true; b.textContent = 'Salvando…';
     return servidor(receberSonhos, function (e) { son.erro = 'Não consegui salvar (' + (e && e.message ? e.message : e) + ').'; desenharSonhos(); }).sonhosCombinar(estado.token, f.elements.t.value);
@@ -1737,7 +1809,7 @@ $('visSonhos').addEventListener('submit', function (ev) {
     receberSonhos(r, function () {
       if (!r.ok) return;
       f.reset(); f.elements.data.value = son.dados.hoje; efeitoAporte();
-      festa(brl(v) + ' guardados! A casa chegou ' + tempoTxt(ganho) + ' mais perto.');
+      festa(brl(v) + ' guardados! ' + (ganho >= 1 ? 'A casa chegou ' + tempoTxt(ganho) + ' mais perto.' : 'A casa ficou mais perto.'));
     });
     b.disabled = false; b.textContent = 'Guardar na casa';
   }, function (e) { b.disabled = false; b.textContent = 'Guardar na casa'; $('sonErro').textContent = 'Não consegui salvar (' + (e && e.message ? e.message : e) + ').'; })
@@ -1745,6 +1817,241 @@ $('visSonhos').addEventListener('submit', function (ev) {
 });
 var sonLargura = 0;
 window.addEventListener('resize', function () { if (meu.aba === 'sonhos' && son.dados && son.aba === 'progresso') { var w = $('sonGraf').clientWidth; if (Math.abs(w - sonLargura) > 30) { sonLargura = w; desenharGrafico(); } } });
+
+/* ---------- Sonho: primeira CNH da Valesca (etapas, orçamento planejado × gasto, caderninho) ---------- */
+var cnhS = { dados: null, pedido: 0, lancar: null, marcar: null, orcEdit: false, cadEdit: false, apagar: null, erro: '' };
+var CNH_CARRO = '<svg class="carro" viewBox="0 0 48 30" aria-hidden="true"><path d="M3 22v-7l4-1 6-9h18l8 9 6 1v7z" fill="#f2b84b" stroke="#fffaf2" stroke-width="2.5" stroke-linejoin="round"/><path d="M15 7h14l6 7H11z" fill="#bfe6ee" stroke="#1f2a44" stroke-width="2"/><path d="M22 7v7" stroke="#1f2a44" stroke-width="2"/><circle cx="13" cy="23" r="4.5" fill="#1f2a44" stroke="#fffaf2" stroke-width="2"/><circle cx="35" cy="23" r="4.5" fill="#1f2a44" stroke="#fffaf2" stroke-width="2"/></svg>';
+var CNH_BANDEIRA = '<svg class="fim" viewBox="0 0 20 22" aria-hidden="true"><path d="M3 2v19" stroke="#fffaf2" stroke-width="2.5" stroke-linecap="round"/><path d="M4 3h13v9H4z" fill="#fffaf2"/><path d="M4 3h4v3H4zm8 0h4v3h-4zM8 6h4v3H8zm-4 3h4v3H4zm8 0h4v3h-4z" fill="#1f2a44"/></svg>';
+function cnhData(iso) { if (!iso) return ''; var a = iso.split('-'); return a[2] + '/' + a[1] + (cnhS.dados && a[0] !== cnhS.dados.hoje.slice(0, 4) ? '/' + a[0].slice(2) : ''); }
+function cnhMes(m) { return MESES_CURTOS[+m.slice(5, 7) - 1] + '/' + m.slice(0, 4); }
+function cnhNomeEtapa(id) { var e = (cnhS.dados.etapas || []).filter(function (x) { return x.id === id; })[0]; return e ? e.nome : id === 'folga' ? 'Reteste ou imprevisto' : 'Outro gasto'; }
+
+function buscarCnh() {
+  var pedido = ++cnhS.pedido;
+  if (!cnhS.dados) { $('cnhCorpo').hidden = true; $('cnhCarregando').hidden = false; $('cnhCarregando').textContent = 'Abrindo a jornada da CNH…'; }
+  servidor(function (r) { if (pedido === cnhS.pedido) receberCnh(r); }, function (e) { if (pedido === cnhS.pedido) $('cnhCarregando').textContent = 'Deu erro: ' + (e && e.message ? e.message : e); }).cnh(estado.token);
+}
+function receberCnh(r, depois) {
+  if (!r.ok) {
+    if (r.erro === 'sessao') { estado.token = null; guardar(null); return mostrarLogin(); }
+    if (cnhS.dados) { cnhS.erro = r.erro; return desenharCnh(); }
+    $('cnhCarregando').textContent = r.erro; return;
+  }
+  var antes = cnhS.dados;
+  cnhS.dados = r; cnhS.erro = ''; cnhS.apagar = null;
+  var feitas = r.etapas.filter(function (e) { return e.feita; }).length, ppd = r.etapas.filter(function (e) { return e.id === 'ppd' && e.feita; }).length > 0;
+  if (estado.sonhos) estado.sonhos.cnh = { feitas: feitas, total: r.etapas.length, ppd: ppd };
+  $('cnhCarregando').hidden = true; $('cnhCorpo').hidden = false;
+  desenharCnh();
+  if (antes) {   // comemora a etapa que acabou de ser feita
+    var nova = r.etapas.filter(function (e) { return e.feita && !antes.etapas.filter(function (x) { return x.id === e.id && x.feita; }).length; })[0];
+    if (nova) festa(nova.id === 'ppd' ? 'A VALESCA TIROU A CARTEIRA! Miau, miau, miau!' : 'Etapa feita: ' + nova.nome + '! Miau!');
+  }
+  if (depois) depois();
+}
+
+function cnhTotais() {
+  var D = cnhS.dados, t = { planejado: 0, gasto: 0, cartao: 0, alex: 0, valesca: 0 };
+  D.orcamento.forEach(function (o) { t.planejado += o.planejado; t.gasto += o.gasto; });
+  D.gastos.forEach(function (g) { if (g.como === 'cartao') t.cartao += g.valor; else t[g.quem === 'alex' ? 'alex' : 'valesca'] += g.valor; });
+  return t;
+}
+function desenharCnh() {
+  var D = cnhS.dados; if (!D) return;
+  var E = D.etapas, feitas = E.filter(function (e) { return e.feita; }).length, pct = feitas / E.length, t = cnhTotais(), eu = D.eu;
+  var prox = E.filter(function (e) { return !e.feita; })[0];
+
+  // topo
+  var mesesAte = (+D.limite.slice(0, 4) * 12 + +D.limite.slice(5, 7)) - (+D.hoje.slice(0, 4) * 12 + +D.hoje.slice(5, 7));
+  var prazo = '<p class="cnh-prazo">Limite: <b>' + cnhMes(D.limite) + '</b> · ' + (mesesAte > 0 ? 'faltam ' + mesesAte + (mesesAte === 1 ? ' mês' : ' meses') : mesesAte === 0 ? 'é este mês' : '<span class="alerta">passou do limite</span>');
+  if (D.validade) prazo += '<br>Processo aberto em ' + cnhData(D.abertoEm) + ': vale até por volta de <b>' + cnhData(D.validade) + '</b>' + (D.validade < D.hoje ? ' <span class="alerta">(venceu)</span>' : '') + '. Confira no Detran-SP.';
+  prazo += '</p>';
+  $('cnhHero').innerHTML = '<div><div class="eyebrow">A jornada da Valesca</div><div class="big">' + (feitas >= E.length ? 'Tirou!' : feitas + ' de ' + E.length) + '</div>' +
+    '<p class="sub">' + (feitas >= E.length ? 'Carteira na mão' : 'etapas feitas') + ' <span>· ' + Math.round(pct * 100) + '% do caminho</span></p></div>' +
+    '<div class="cnh-cat">CATEGORIA<b>B</b><small>só carro</small></div>' +
+    '<div class="cnh-estrada" role="img" aria-label="' + Math.round(pct * 100) + '% do caminho">' + CNH_CARRO.replace('class="carro"', 'class="carro" style="left:' + (8 + pct * 80).toFixed(1) + '%"') + CNH_BANDEIRA + '</div>' +
+    '<div class="cnh-tri"><div><small>Planejado</small><b>' + brl0(t.planejado) + '</b></div><div><small>Já gasto</small><b>' + brl0(t.gasto) + '</b></div><div><small>Falta pagar</small><b>' + brl0(Math.max(0, t.planejado - t.gasto)) + '</b></div></div>' + prazo;
+
+  // próximo passo
+  var px = $('cnhProx');
+  px.hidden = !prox;
+  if (prox) {
+    var mk = cnhS.marcar === prox.id;
+    px.innerHTML = '<h2>Próximo passo</h2><div class="l"><div class="ico">' + (E.indexOf(prox) + 1) + '</div><div><p><b>' + esc(prox.nome) + '</b></p>' +
+      '<small>' + (prox.marcada ? 'Marcada para ' + cnhData(prox.marcada.data) + (prox.marcada.hora ? ', ' + prox.marcada.hora : '') + ' · já está na Agenda do QG' : prox.agenda ? 'Ainda sem data marcada' : esc(prox.dica)) + '</small>' +
+      (prox.orcado ? '<small>Orçado: ' + brl(prox.orcado) + '</small>' : '') + '</div></div>' +
+      (mk ? cnhFormMarcar(prox) : '<div class="cnh-btns"><button type="button" class="btn mini" data-cnh-fiz="' + prox.id + '">Fiz!' + (prox.custo ? ' Lançar o valor' : '') + '</button>' +
+        (prox.agenda ? '<button type="button" class="sair" style="align-self:center" data-cnh-marcar="' + prox.id + '">' + (prox.marcada ? 'Mudar a data' : 'Marcar a data') + '</button>' : '') + '</div>');
+  }
+
+  // lançar
+  $('cnhLancarCard').hidden = !cnhS.lancar;
+  if (cnhS.lancar) desenharCnhLancar();
+
+  // caminho
+  var h = '', bloco = 0;
+  E.forEach(function (e, i) {
+    if (e.bloco !== bloco) { bloco = e.bloco; h += '<div class="cnh-bloco">' + bloco + ' · ' + esc(D.blocos[bloco]) + '</div>'; }
+    var cls = e.feita ? ' ok' : prox && prox.id === e.id ? ' agora' : '';
+    var sub = e.feita ? 'feita em ' + cnhData(e.feita) + (e.por ? ' · marcada por ' + (e.por === eu ? 'você' : SON_NOME[e.por] || e.por) : '')
+      : e.marcada ? 'marcada para ' + cnhData(e.marcada.data) + (e.marcada.hora ? ', ' + e.marcada.hora : '') : e.dica;
+    if (e.id === 'aulas' && D.caderno.horas) sub = (sub ? sub + ' · ' : '') + D.caderno.horas + ' de ' + (D.aulas.qtd || 2) + ' aulas feitas';
+    var val = e.custo ? (e.gasto ? brl(e.gasto) : '—') + '<i>' + (e.orcado ? 'orçado ' + brl(e.orcado).replace(/^R\$\s*/, '') : 'orçar') + '</i>' : '';
+    h += '<div class="cnh-et' + cls + '"><button type="button" class="cnh-ck" data-cnh-ck="' + e.id + '" aria-pressed="' + !!e.feita + '" aria-label="' + (e.feita ? 'Desmarcar ' : 'Marcar ') + esc(e.nome) + '">' + (e.feita ? '✓' : i + 1) + '</button>' +
+      '<span class="t">' + esc(e.nome) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span><span class="v">' + val + '</span></div>';
+  });
+  $('cnhCaminho').innerHTML = h;
+
+  desenharCnhOrc(t);
+  desenharCnhGastos();
+  desenharCnhCad();
+}
+function brl0(v) { return 'R$ ' + Math.round(v).toLocaleString('pt-BR'); }
+function cnhFormMarcar(e) {
+  var m = e.marcada || {};
+  return '<form class="son-form" id="cnhMarcarForm" data-etapa="' + e.id + '" style="margin-top:12px"><div class="dupla"><label>Dia<input name="data" type="date" value="' + (m.data || '') + '" min="' + cnhS.dados.hoje + '"></label><label>Hora (opcional)<input name="hora" type="time" value="' + (m.hora || '') + '"></label></div>' +
+    '<p class="explica" style="margin:0">Vai também para a Agenda do QG. Deixe o dia vazio para tirar a data.</p><p class="ederro">' + esc(cnhS.erro || '') + '</p>' +
+    '<div class="edbtns"><button type="submit" class="btn mini">Salvar</button><button type="button" class="sair" data-cnh-marcar="">Cancelar</button></div></form>';
+}
+function desenharCnhLancar() {
+  var D = cnhS.dados, L = cnhS.lancar;
+  var opc = D.etapas.filter(function (e) { return e.custo; }).map(function (e) { return [e.id, e.nome]; }).concat([['folga', 'Reteste ou imprevisto'], ['outros', 'Outro gasto']]);
+  $('cnhLancar').innerHTML = '<form class="son-form" id="cnhLancarForm">' +
+    '<label>Do quê<select name="etapa">' + opc.map(function (o) { return '<option value="' + o[0] + '"' + (L.etapa === o[0] ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></label>' +
+    '<div class="dupla"><label>Quanto (R$)<input name="valor" inputmode="decimal" placeholder="0,00" value="' + esc(L.valor || '') + '"></label><label>Quando<input name="data" type="date" value="' + D.hoje + '" max="' + D.hoje + '"></label></div>' +
+    '<div><label style="display:block;margin-bottom:6px">Como foi pago</label><div class="months cnh-como" role="group" aria-label="Como foi pago">' +
+      [['cartao', 'No cartão (Itaú ou XP)'], ['fora', 'Pix ou dinheiro']].map(function (c) { return '<button type="button" data-cnh-como="' + c[0] + '" aria-pressed="' + (L.como === c[0]) + '">' + c[1] + '</button>'; }).join('') + '</div></div>' +
+    (L.como === 'fora' ? '<div><label style="display:block;margin-bottom:6px">Quem pagou</label><div class="months cnh-como" role="group" aria-label="Quem pagou">' +
+      ['valesca', 'alex'].map(function (q) { return '<button type="button" data-cnh-quem="' + q + '" aria-pressed="' + (L.quem === q) + '">' + SON_NOME[q] + '</button>'; }).join('') + '</div></div>' : '') +
+    '<p class="explica" style="margin:0">' + (L.como === 'cartao' ? 'Quando a compra chegar do banco, o app marca Casal e categoria CNH sozinho (50/50, como as compras do casal).' : 'Fica anotado só aqui no sonho, sem mexer no acerto do cartão.') + '</p>' +
+    (cnhEtapaAberta(L.etapa) ? '<label class="cnh-check"><input type="checkbox" name="concluir"' + (L.concluir ? ' checked' : '') + '> Marcar "' + esc(cnhNomeEtapa(L.etapa)) + '" como feita</label>' : '') +
+    '<label>Observação (opcional)<input name="obs" maxlength="80" placeholder="Ex.: clínica tal, 2ª tentativa…"></label>' +
+    '<p class="ederro" id="cnhLancarErro">' + esc(cnhS.erro || '') + '</p><div class="edbtns"><button type="submit" class="btn mini">Lançar</button><button type="button" class="sair" data-cnh-fechar="lancar">Cancelar</button></div></form>';
+}
+function cnhEtapaAberta(id) { var e = cnhS.dados.etapas.filter(function (x) { return x.id === id; })[0]; return e && !e.feita; }
+function desenharCnhOrc(t) {
+  var D = cnhS.dados, ed = cnhS.orcEdit;
+  var linhas = D.orcamento.filter(function (o) { return ed || o.planejado || o.gasto; }).map(function (o) {
+    var plan = ed ? (o.id === 'aulas' ? '<span style="font:600 11px var(--body);color:var(--muted)">abaixo</span>' : '<input name="o_' + o.id + '" inputmode="decimal" value="' + String(o.planejado).replace('.', ',') + '" aria-label="Planejado ' + esc(o.nome) + '">') : brl(o.planejado).replace(/^R\$\s*/, '');
+    var nome = o.id === 'aulas' && !ed ? o.nome + ' (' + D.aulas.qtd + ' × ' + (D.aulas.preco ? brl(D.aulas.preco) : 'preço a definir') + ')' : o.nome;
+    return '<div class="row"><span>' + esc(nome) + '</span><span>' + plan + '</span><span class="' + (o.id !== 'outros' && o.gasto > o.planejado + 0.009 ? 'over' : '') + '">' + (o.gasto ? brl(o.gasto).replace(/^R\$\s*/, '') : '—') + '</span></div>';
+  }).join('');
+  var aulas = ed ? '<div class="dupla" style="margin-top:10px"><label>Aulas práticas (quantas)<input name="aqtd" inputmode="numeric" value="' + D.aulas.qtd + '"></label><label>Preço de cada aula (R$)<input name="apreco" inputmode="decimal" value="' + (D.aulas.preco ? String(D.aulas.preco).replace('.', ',') : '') + '" placeholder="preço da ABC"></label></div>' : '';
+  var tot = t.cartao + t.alex + t.valesca || 1;
+  var barra = t.gasto ? '<div class="cnh-barra" role="img" aria-label="Quem pagou">' + [['cartao', '#e8892f'], ['valesca', '#bf5d8f'], ['alex', '#1f2a44']].filter(function (q) { return t[q[0]] > 0; }).map(function (q) { return '<b style="width:' + (t[q[0]] / tot * 100).toFixed(1) + '%;background:' + q[1] + '"></b>'; }).join('') + '</div>' +
+    '<div class="son-leg"><span style="--c:#e8892f">Cartão 50/50 ' + brl(t.cartao) + '</span>' + (t.valesca ? '<span style="--c:#bf5d8f">Valesca ' + brl(t.valesca) + '</span>' : '') + (t.alex ? '<span style="--c:#1f2a44">Alex ' + brl(t.alex) + '</span>' : '') + '</div>' : '';
+  var over = D.orcamento.filter(function (o) { return o.id !== 'outros' && o.gasto > o.planejado + 0.009; });
+  var corpo = '<h2>Orçamento: planejado × gasto</h2>' + (ed ? '<form id="cnhOrcForm">' : '') +
+    '<div class="row h"><span>Item</span><span>Planejado</span><span>Gasto</span></div>' + linhas +
+    '<div class="row tot"><span>Total</span><span>' + brl(t.planejado).replace(/^R\$\s*/, '') + '</span><span>' + brl(t.gasto).replace(/^R\$\s*/, '') + '</span></div>' + aulas;
+  if (ed) corpo += '<p class="ederro">' + esc(cnhS.erro || '') + '</p><div class="edbtns"><button type="submit" class="btn mini">Salvar</button><button type="button" class="sair" data-cnh-fechar="orc">Cancelar</button></div></form>';
+  else corpo += barra + (over.length ? '<p class="explica over" style="margin:10px 0 0;color:#b3404a;font-weight:700">Passou do planejado: ' + over.map(function (o) { return esc(o.nome); }).join(', ') + '.</p>' : '') +
+    (!D.aulas.preco ? '<p class="explica" style="margin:10px 0 0">Falta o preço da aula da autoescola. Quando tiverem, coloquem em "Editar orçamento".</p>' : '') +
+    '<div class="cnh-btns"><button type="button" class="sair" data-cnh-orc="1">Editar orçamento</button><button type="button" class="sair" data-cnh-novo="1">+ Lançar um gasto</button></div>';
+  $('cnhOrc').innerHTML = corpo;
+}
+function desenharCnhGastos() {
+  var D = cnhS.dados, eu = D.eu;
+  var h = '<h2>Cada gasto</h2>' + (cnhS.erro && !cnhS.lancar && !cnhS.orcEdit && !cnhS.cadEdit && !cnhS.marcar ? '<p class="ederro">' + esc(cnhS.erro) + '</p>' : '');
+  var linha = function (dataIso, titulo, sub, valor, apagar, espera) {
+    var ap = apagar ? '<button type="button" class="ed" data-cnh-apagar="' + esc(apagar) + '" aria-label="Apagar" title="' + (cnhS.apagar === apagar ? 'Toque de novo para apagar' : 'Apagar') + '" style="' + (cnhS.apagar === apagar ? 'background:#fbe1e3;border-color:#b3404a' : '') + '">' + (cnhS.apagar === apagar ? '✓' : '✕') + '</button>' : '<span></span>';
+    return '<div class="cnh-gasto' + (espera ? ' espera' : '') + '"><span class="d">' + dataIso.slice(8, 10) + '/' + dataIso.slice(5, 7) + '<br>' + dataIso.slice(0, 4) + '</span><span>' + esc(titulo) + '<small>' + esc(sub) + '</small></span><span class="v">' + brl(valor) + '</span>' + ap + '</div>';
+  };
+  var itens = D.esperando.map(function (e) { return linha(e.data, cnhNomeEtapa(e.etapa), 'No cartão · esperando a compra chegar do banco', e.valor, 'e:' + e.id, true); })
+    .concat(D.gastos.map(function (g) {
+      return linha(g.data, cnhNomeEtapa(g.etapa), (g.como === 'cartao' ? 'Cartão · 50/50' : (g.quem === eu ? 'Você pagou' : (SON_NOME[g.quem] || g.quem) + ' pagou')) + (g.desc && g.como !== 'cartao' ? ' · ' + g.desc : g.como === 'cartao' ? ' · ' + g.desc : ''), g.valor, g.apagavel ? g.chave : '', false);
+    }));
+  h += itens.length ? itens.join('') + (cnhS.apagar ? '<p class="explica" style="margin:8px 0 0">Toque no ✓ para confirmar.</p>' : '') + '<p class="explica" style="margin:8px 0 0">Compras do cartão mudam pela lista do casal (trocando a categoria).</p>'
+    : '<p class="vazio">Nenhum gasto ainda. Compra no cartão com a categoria CNH aparece aqui sozinha.</p>';
+  $('cnhGastos').innerHTML = h;
+}
+function desenharCnhCad() {
+  var D = cnhS.dados, C = D.caderno;
+  if (cnhS.cadEdit) {
+    $('cnhCad').innerHTML = '<h2>Caderninho da CNH</h2><form class="son-form" id="cnhCadForm"><label>Instrutor ou autoescola<input name="instrutor" maxlength="80" value="' + esc(C.instrutor) + '" placeholder="Ex.: ABC, instrutor tal"></label>' +
+      '<div class="dupla"><label>Aulas já feitas<input name="horas" inputmode="numeric" value="' + (C.horas || '') + '"></label><label>Nota da teórica<input name="nota" maxlength="40" value="' + esc(C.nota) + '" placeholder="Ex.: 26 de 30"></label></div>' +
+      '<label>Data limite<input name="limite" type="month" value="' + D.limite + '"></label>' +
+      '<p class="ederro">' + esc(cnhS.erro || '') + '</p><div class="edbtns"><button type="submit" class="btn mini">Salvar</button><button type="button" class="sair" data-cnh-fechar="cad">Cancelar</button></div></form>';
+    return;
+  }
+  $('cnhCad').innerHTML = '<h2>Caderninho da CNH</h2>' +
+    '<div class="it"><span>Instrutor ou autoescola</span><span>' + (C.instrutor ? esc(C.instrutor) : 'a definir') + '</span></div>' +
+    '<div class="it"><span>Aulas práticas</span><span>' + (C.horas || 0) + ' de ' + (D.aulas.qtd || 2) + '</span></div>' +
+    '<div class="it"><span>Nota da teórica</span><span>' + (C.nota ? esc(C.nota) : '—') + '</span></div>' +
+    '<div class="it"><span>Data limite</span><span>' + cnhMes(D.limite) + '</span></div>' +
+    '<div class="cnh-btns"><button type="button" class="sair" data-cnh-cad="1">Anotar</button></div>';
+}
+
+$('visSonhos').addEventListener('click', function (ev) {
+  var b = ev.target.closest('button'); if (!b) return;
+  if (b.dataset.son === 'casa' || b.dataset.son === 'cnh') {
+    if (b.dataset.son === 'cnh' && !temCnh()) return;
+    if (son.sonho === b.dataset.son) return;
+    son.sonho = b.dataset.son; return buscarSonhos();
+  }
+  if (!cnhS.dados || son.sonho !== 'cnh') return;
+  var d = b.dataset, srv = function () { return servidor(receberCnh, function (e) { cnhS.erro = 'Não consegui salvar (' + (e && e.message ? e.message : e) + ').'; desenharCnh(); }); };
+  if (d.cnhCk) {
+    var et = cnhS.dados.etapas.filter(function (x) { return x.id === d.cnhCk; })[0];
+    b.disabled = true;
+    return srv().cnhEtapa(estado.token, { id: d.cnhCk, feita: !et.feita });
+  }
+  if (d.cnhFiz) {
+    var e2 = cnhS.dados.etapas.filter(function (x) { return x.id === d.cnhFiz; })[0];
+    if (!e2.custo) { b.disabled = true; return srv().cnhEtapa(estado.token, { id: e2.id, feita: true }); }
+    cnhS.lancar = { etapa: e2.id, como: 'cartao', quem: cnhS.dados.eu, concluir: true, valor: e2.orcado ? String(e2.orcado).replace('.', ',') : '' }; cnhS.erro = '';
+    desenharCnh(); $('cnhLancarCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); return;
+  }
+  if (d.cnhNovo) { cnhS.lancar = { etapa: 'outros', como: 'cartao', quem: cnhS.dados.eu, concluir: false, valor: '' }; cnhS.erro = ''; desenharCnh(); $('cnhLancarCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+  if (d.cnhComo || d.cnhQuem) {   // guarda o que já foi digitado antes de redesenhar
+    var f = $('cnhLancarForm'); cnhS.lancar.etapa = f.elements.etapa.value; cnhS.lancar.valor = f.elements.valor.value; if (f.elements.concluir) cnhS.lancar.concluir = f.elements.concluir.checked;
+    if (d.cnhComo) cnhS.lancar.como = d.cnhComo; else cnhS.lancar.quem = d.cnhQuem;
+    return desenharCnhLancar();
+  }
+  if (d.cnhMarcar !== undefined) { cnhS.marcar = d.cnhMarcar || null; cnhS.erro = ''; return desenharCnh(); }
+  if (d.cnhOrc) { cnhS.orcEdit = true; cnhS.erro = ''; return desenharCnh(); }
+  if (d.cnhCad) { cnhS.cadEdit = true; cnhS.erro = ''; return desenharCnh(); }
+  if (d.cnhFechar) { if (d.cnhFechar === 'lancar') cnhS.lancar = null; if (d.cnhFechar === 'orc') cnhS.orcEdit = false; if (d.cnhFechar === 'cad') cnhS.cadEdit = false; cnhS.erro = ''; return desenharCnh(); }
+  if (d.cnhApagar) {
+    if (cnhS.apagar !== d.cnhApagar) { cnhS.apagar = d.cnhApagar; return desenharCnhGastos(); }
+    cnhS.apagar = null; return srv().cnhApagar(estado.token, d.cnhApagar);
+  }
+});
+$('visSonhos').addEventListener('change', function (ev) {
+  if (ev.target.name === 'etapa' && ev.target.form && ev.target.form.id === 'cnhLancarForm') {
+    var f = ev.target.form; cnhS.lancar.etapa = f.elements.etapa.value; cnhS.lancar.valor = f.elements.valor.value;
+    var e = cnhS.dados.etapas.filter(function (x) { return x.id === cnhS.lancar.etapa; })[0];
+    cnhS.lancar.concluir = !!(e && !e.feita);
+    desenharCnhLancar();
+  }
+});
+$('visSonhos').addEventListener('submit', function (ev) {
+  var f = ev.target; if (!/^cnh/.test(f.id)) return;
+  ev.preventDefault();
+  var b = f.querySelector('[type=submit]'), falha = function (e) { b.disabled = false; b.textContent = 'Salvar'; cnhS.erro = 'Não consegui salvar (' + (e && e.message ? e.message : e) + ').'; desenharCnh(); };
+  var pronto = function (fechar) { return function (r) { if (r.ok) fechar(); receberCnh(r); }; };
+  if (f.id === 'cnhLancarForm') {
+    var v = lerValor(f.elements.valor.value);
+    if (!v) { $('cnhLancarErro').textContent = 'Diga quanto custou.'; return; }
+    b.disabled = true; b.textContent = 'Lançando…';
+    return servidor(pronto(function () { cnhS.lancar = null; }), falha).cnhLancar(estado.token, { etapa: f.elements.etapa.value, valor: v, data: f.elements.data.value, como: cnhS.lancar.como,
+      quem: cnhS.lancar.quem, obs: f.elements.obs.value, concluir: !!(f.elements.concluir && f.elements.concluir.checked) });
+  }
+  if (f.id === 'cnhMarcarForm') {
+    b.disabled = true; b.textContent = 'Salvando…';
+    return servidor(pronto(function () { cnhS.marcar = null; }), falha).cnhEtapa(estado.token, { id: f.dataset.etapa, marcar: { data: f.elements.data.value, hora: f.elements.hora.value } });
+  }
+  if (f.id === 'cnhOrcForm') {
+    var orc = {};
+    cnhS.dados.orcamento.forEach(function (o) { var el = f.elements['o_' + o.id]; if (el) orc[o.id] = el.value.trim() ? lerValor(el.value) : 0; });
+    b.disabled = true; b.textContent = 'Salvando…';
+    return servidor(pronto(function () { cnhS.orcEdit = false; }), falha).cnhSalvar(estado.token, { orcamento: orc, aulas: { qtd: f.elements.aqtd.value, preco: f.elements.apreco.value.trim() ? lerValor(f.elements.apreco.value) : 0 } });
+  }
+  if (f.id === 'cnhCadForm') {
+    b.disabled = true; b.textContent = 'Salvando…';
+    return servidor(pronto(function () { cnhS.cadEdit = false; }), falha).cnhSalvar(estado.token, { caderno: { instrutor: f.elements.instrutor.value, horas: f.elements.horas.value, nota: f.elements.nota.value }, limite: f.elements.limite.value });
+  }
+});
 
 /* ---------- Sininho: o que mudou desde a última vez que esta pessoa abriu ---------- */
 function vistos(novo) {

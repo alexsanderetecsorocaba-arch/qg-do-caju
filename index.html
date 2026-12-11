@@ -527,6 +527,12 @@ body.escuro .abas button[aria-pressed="true"]{background:var(--e-card2);color:va
 .e-f .e-btn{align-self:auto}
 .e-f .ign{font:600 13px var(--body);background:transparent;border:1px solid var(--e-linha);color:var(--e-sub);border-radius:10px;padding:7px 12px;cursor:pointer}
 .e-f .err{flex-basis:100%;color:var(--e-ruim);font-size:12.5px}
+.e-sim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:4px}
+.e-sim label{display:flex;flex-direction:column;gap:4px;font:500 12.5px var(--body);color:var(--e-sub)}
+.e-sim input{width:100%;box-sizing:border-box;font:600 14px var(--mono);background:var(--e-card2);color:var(--e-txt);border:1px solid var(--e-linha);border-radius:10px;padding:8px}
+.e-simres{margin-top:12px;font-size:13.5px;line-height:1.5}
+.e-simres b{font-weight:700}
+@media (max-width:640px){.e-sim{grid-template-columns:1fr}}
 .e-f.indo{opacity:.5;pointer-events:none}
 #meuFilaN{background:var(--e-ambar);color:#111726;border-radius:999px;padding:1px 8px;font:700 11px var(--mono);letter-spacing:0;margin-left:4px}
 @media (max-width:640px){.e-grade,.e-kpis{grid-template-columns:1fr}.e-kpi{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 10px}.e-kpi .v{margin:0;grid-row:1/3;grid-column:2;align-self:center}.e-dias text{font-size:19px}}
@@ -688,6 +694,14 @@ body.escuro .abas button[aria-pressed="true"]{background:var(--e-card2);color:va
       <section class="e-card" id="meuFilaCard" hidden><h2>Para classificar <span id="meuFilaN"></span></h2>
         <p class="e-vazio" style="margin-bottom:12px">O que chegou das suas contas e do cartão Nubank e ainda não tem destino. Lançar grava nas Movimentações do mês. Ignorar deixa de fora.</p>
         <div id="meuFila"></div></section>
+      <section class="e-card" id="meuComprasCard" hidden><h2>Compras grandes</h2><div id="meuCompras"></div>
+        <h2 style="margin-top:18px">Posso comprar?</h2>
+        <div class="e-sim">
+          <label>Valor da compra (R$)<input id="simValor" type="number" inputmode="decimal" min="0" step="0.01"></label>
+          <label>Desconto à vista (%)<input id="simDesc" type="number" inputmode="decimal" min="0" step="0.5" value="0"></label>
+          <label>Parcelas sem juros<input id="simParc" type="number" inputmode="numeric" min="1" step="1" value="1"></label>
+        </div>
+        <div class="e-simres" id="meuSimRes"></div></section>
       <div class="e-grade">
         <section class="e-card"><h2>Estimado × real</h2><div id="meuComp"></div></section>
         <section class="e-card"><h2>Situação da saída</h2><div id="meuSaida"></div></section>
@@ -704,7 +718,7 @@ body.escuro .abas button[aria-pressed="true"]{background:var(--e-card2);color:va
         <section class="e-card"><h2>Entradas</h2><div id="meuEntradas"></div></section>
         <section class="e-card"><h2>Fatura dos cartões</h2><div id="meuCartoes"></div></section>
         <section class="e-card"><h2>Dívidas para pagar este mês</h2><div id="meuDividas"></div></section>
-        <section class="e-card"><h2>Caixinha da contribuição</h2><div id="meuCaixinha"></div></section>
+        <section class="e-card"><h2 id="meuCaixinhaTit">Caixinha da contribuição</h2><div id="meuCaixinha"></div></section>
       </div>
       <section class="e-card"><h2>Movimentações do mês</h2><div id="meuMovs"></div></section>
       <section class="e-card"><h2>O ano até aqui</h2><div class="e-kpis" id="meuAno" style="margin-bottom:14px"></div><div id="meuAnoBarras"></div></section>
@@ -865,7 +879,7 @@ function receber(r, manterMes) {
 /* ====== Minha situação (só o Alex; o servidor recusa qualquer outro login) ====== */
 var MESES_CURTOS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 var E_CORES = ['#6ea8ff', '#f2b84b', '#ff7a85', '#4fd1a5', '#c58bd6', '#f08a4b', '#7fd0e8', '#b7c0d6', '#d6c05a', '#8a9be8'];
-var MEU_IDS = ['meuMeses', 'meuKpis', 'meuNota', 'meuFila', 'meuComp', 'meuSaida', 'meuDistEst', 'meuDistReal', 'meuDias', 'meuEss', 'meuNao', 'meuDistNao', 'meuEntradas', 'meuCartoes', 'meuDividas', 'meuCaixinha', 'meuMovs', 'meuAno', 'meuAnoBarras', 'meuRodape'];
+var MEU_IDS = ['meuMeses', 'meuKpis', 'meuNota', 'meuFila', 'meuComp', 'meuSaida', 'meuDistEst', 'meuDistReal', 'meuDias', 'meuEss', 'meuNao', 'meuDistNao', 'meuEntradas', 'meuCartoes', 'meuDividas', 'meuCaixinha', 'meuCompras', 'meuSimRes', 'meuMovs', 'meuAno', 'meuAnoBarras', 'meuRodape'];
 var meu = { aba: 'casal', dados: null, mes: null, todas: false, pedido: 0 };
 function trocarAba(qual) {
   if (qual !== 'meu' && meu.aba === 'meu') limparMeu();
@@ -892,6 +906,7 @@ function limparMeu() {   // não deixa nada do Alex sobrando na página depois q
   meu.dados = null; meu.aviso = ''; meu.pedido++;
   MEU_IDS.forEach(function (id) { $(id).innerHTML = ''; });
   $('meuCorpo').hidden = true;
+  $('simValor').value = ''; meu.livre = null;
 }
 function receberMeu(pedido) {
   return function (r) {
@@ -979,12 +994,12 @@ function desenharFila() {
   $('meuFilaCard').hidden = !fila.length; $('meuFilaN').textContent = fila.length;
   var norm = function (t) { return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); };
   $('meuFila').innerHTML = fila.map(function (x) {
-    var lista = x.valor >= 0 ? cats.entradas : cats.saidas;
-    var ops = '<option value="">Categoria…</option>' + lista.map(function (c) { return '<option' + (norm(c) === norm(x.sugestao) ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('');
+    var lista = x.caixinha ? ['Guardar: Casa', 'Guardar: Compras grandes', 'Guardar: Reserva'] : x.valor >= 0 ? cats.entradas : cats.saidas;
+    var ops = '<option value="">' + (x.caixinha ? 'Qual caixinha?' : 'Categoria…') + '</option>' + lista.map(function (c) { return '<option' + (norm(c) === norm(x.sugestao) ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('');
     return '<div class="e-f" data-id="' + esc(x.id) + '"><div class="top"><span class="d">' + esc(x.data) + '</span><span class="n">' + esc(x.desc) + '<small>' + esc(x.conta) + '</small></span>' +
       '<span class="v' + (x.valor >= 0 ? ' e-pos' : '') + '">' + (x.valor >= 0 ? '+ ' : '') + brl(Math.abs(x.valor)) + '</span></div>' +
       '<div class="ctl"><select aria-label="Categoria">' + ops + '</select><button class="e-btn" data-acao="lancar" type="button">Lançar</button><button class="ign" data-acao="ignorar" type="button">Ignorar</button>' +
-      '<label><input type="checkbox"> sempre assim para este nome</label></div></div>';
+      (x.caixinha ? '<label hidden><input type="checkbox"></label><span class="e-vazio" style="flex-basis:100%;font-size:12px">Dinheiro guardado no Nubank. Escolha a caixinha, ou Ignorar se não foi para nenhuma das três.</span>' : '<label><input type="checkbox"> sempre assim para este nome</label>') + '</div></div>';
   }).join('');
 }
 $('meuFila').addEventListener('click', function (ev) {
@@ -992,7 +1007,7 @@ $('meuFila').addEventListener('click', function (ev) {
   var item = b.closest('.e-f'), id = item.dataset.id, cat = item.querySelector('select').value, sempre = item.querySelector('input').checked;
   var velho = item.querySelector('.err'); if (velho) velho.remove();
   var erro = function (t) { item.classList.remove('indo'); item.querySelector('.ctl').insertAdjacentHTML('beforeend', '<span class="err">' + esc(t) + '</span>'); };
-  if (b.dataset.acao === 'lancar' && !cat) return erro('Escolha a categoria antes de lançar.');
+  if (b.dataset.acao === 'lancar' && !cat) return erro(/^Qual/.test(item.querySelector('select option').textContent) ? 'Escolha a caixinha antes de lançar.' : 'Escolha a categoria antes de lançar.');
   item.classList.add('indo');
   servidor(function (r) {
     if (!meu.dados) return;
@@ -1032,6 +1047,8 @@ function desenharMeu() {
   if (meu.aviso) nota += '<span' + (meu.avisoErro ? ' class="e-neg"' : '') + '>' + esc(meu.aviso) + '</span>';
   if (d.erroFila) nota += '<span class="e-neg">Não consegui ler a fila do extrato: ' + esc(d.erroFila) + '</span>';
   if (rp.erro) nota += '<span>Não consegui conferir o repasse do cartão: ' + esc(rp.erro) + '</span>';
+  var gn = rp.grandesNovas || [];
+  if (gn.length) nota += '<span>Compra grande do cartão do casal (sua parte acima de R$ 500) vai para Compras grandes: ' + gn.map(function (g) { return esc(g.desc) + ' <b>' + brl(g.valor) + '</b>' + (g.parcelas > 1 ? ' em ' + g.parcelas + 'x' : ''); }).join(', ') + '.</span>' + (rp.esperando > 0 ? '' : '<button class="e-btn" id="meuRepassar" type="button">Levar para Compras grandes</button>');
   if (rp.esperando > 0) nota += '<span><b>' + rp.esperando + '</b> ' + (rp.esperando === 1 ? 'compra do cartão do casal está esperando' : 'compras do cartão do casal estão esperando') + ' para entrar na sua planilha.</span><button class="e-btn" id="meuRepassar" type="button">Lançar na minha planilha</button>';
   if (rp.semCategoria > 0) nota += '<span>' + rp.semCategoria + (rp.semCategoria === 1 ? ' compra sua está' : ' compras suas estão') + ' sem categoria na aba Casal e por isso ainda não ' + (rp.semCategoria === 1 ? 'entra' : 'entram') + ' aqui.</span>';
   if (rp.semPlanilha > 0) nota += '<span>' + rp.semPlanilha + ' ' + (rp.semPlanilha === 1 ? 'compra é' : 'compras são') + ' de um ano que ainda não tem planilha pessoal cadastrada. Elas ficam esperando até a planilha nova entrar no script.</span>';
@@ -1040,6 +1057,7 @@ function desenharMeu() {
   $('meuNota').innerHTML = nota; $('meuNota').hidden = !nota;
 
   desenharFila();
+  desenharCompras(d.compras);
   $('meuComp').innerHTML = compara(r);
   $('meuSaida').innerHTML = tabela(['', 'Valor'], [['Gasto total', brl(s.total)], ['Gasto à vista', brl(s.avista)], ['Gasto no cartão', brl(s.cartao)], ['Só será pago no próximo mês', brl(s.proximo)]]);
   $('meuDistEst').innerHTML = rosca([['Gastos essenciais', d.essenciais.totalA], ['Gastos não essenciais', d.naoEssenciais.totalA], ['Dívidas', d.dividas.totalA], ['Contribuições', d.caixinha.totalA]]);
@@ -1052,7 +1070,9 @@ function desenharMeu() {
     ['Total', brl(d.entradas.totalA), brl(d.entradas.totalB), dif(d.entradas.totalB - d.entradas.totalA)]);
   $('meuCartoes').innerHTML = tabela(['Cartão', 'Valor atual', 'Pago'], d.cartoes.itens.map(function (x) { return [esc(x.nome), brl(x.a), brl(x.b)]; }), ['Total', brl(d.cartoes.totalA), brl(d.cartoes.totalB)]);
   $('meuDividas').innerHTML = tabela(['Nome', 'Estimado', 'Pago'], d.dividas.itens.map(function (x) { return [esc(x.nome), brl(x.a), brl(x.b)]; }), ['Total', brl(d.dividas.totalA), brl(d.dividas.totalB)]);
-  $('meuCaixinha').innerHTML = tabela(['Categoria', 'Estimado', 'Posto'], d.caixinha.itens.map(function (x) { return [esc(x.nome), brl(x.a), brl(x.b)]; }), ['Total', brl(d.caixinha.totalA), brl(d.caixinha.totalB)]);
+  $('meuCaixinhaTit').textContent = d.guardar ? 'Guardar este mês' : 'Caixinha da contribuição';
+  $('meuCaixinha').innerHTML = tabela([d.guardar ? 'Caixinha' : 'Categoria', 'Estimado', 'Posto'], d.caixinha.itens.map(function (x) { return [esc(x.nome), brl(x.a), brl(x.b)]; }), ['Total', brl(d.caixinha.totalA), brl(d.caixinha.totalB)]) +
+    (d.sobraAnterior ? '<p class="e-vazio" style="margin-top:10px">Sobra do mês anterior: <b>' + brl(d.sobraAnterior.valor) + '</b>' + (d.sobraAnterior.destino ? ', foi para ' + esc(d.sobraAnterior.destino === 'Ficou na conta' ? 'a conta' : d.sobraAnterior.destino) : '. Escolha o destino na planilha (Casa ou Reserva)') + '.</p>' : '');
 
   var lista = meu.todas ? d.movs : d.movs.slice(0, 20);
   $('meuMovs').innerHTML = tabela(['Movimentação', 'Data', 'Valor'], lista.map(function (m) {
@@ -1066,9 +1086,35 @@ function desenharMeu() {
     var w = Math.abs(x.sobra) / maior * 100;
     return ['<span style="text-transform:capitalize">' + MESES_CURTOS[x.mes] + '</span><div style="height:5px;border-radius:3px;margin-top:5px;width:' + Math.max(w, 1).toFixed(1) + '%;background:' + (x.sobra < 0 ? 'var(--e-ruim)' : 'var(--e-ok)') + '"></div>', dif(x.sobra)];
   }));
-  $('meuRodape').textContent = 'Lido agora da Financeiro 2026. Só o seu login enxerga esta parte.' + (rp.ultima ? ' Último repasse do cartão: ' + rp.ultima + '.' : '');
+  $('meuRodape').textContent = 'Lido agora da sua planilha pessoal. Só o seu login enxerga esta parte.' + (rp.ultima ? ' Último repasse do cartão: ' + rp.ultima + '.' : '');
 }
 $('meuMeses').addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) buscarMeu(Number(b.dataset.mes)); });
+/* Compras grandes: saldo da caixinha e simulador "Posso comprar?" (rendimento de 1% ao mês, como na planilha) */
+var SIM_RENDIMENTO = 0.01;
+function desenharCompras(c) {
+  $('meuComprasCard').hidden = !c;
+  if (!c) return;
+  if (c.erro) { $('meuCompras').innerHTML = '<p class="e-vazio">Não consegui ler a planilha de Compras grandes: ' + esc(c.erro) + '</p>'; meu.livre = null; simular(); return; }
+  meu.livre = c.livre;
+  var h = '<div class="e-kpis">' + kpi('Na caixinha', brl(c.saldo)) + kpi('Comprometido', brl(c.comprometido), 'parcelas que ainda vão vencer') +
+    kpi('Livre para gastar', '<span class="' + sinal(c.livre).trim() + '">' + brl(c.livre) + '</span>', '', 'dest') + '</div>';
+  if (c.abertas && c.abertas.length) h += '<div style="margin-top:12px">' + tabela(['Compromisso', 'Falta'], c.abertas.map(function (x) {
+    return [esc(x.motivo) + '<small>' + (x.tipo === 'Compra parcelada' ? x.pagas + ' de ' + x.parcelas + ' parcelas pagas · ' + brl(x.parcela) + ' por mês' : esc(x.tipo)) + '</small>', brl(x.comprometido)];
+  })) + '</div>';
+  $('meuCompras').innerHTML = h;
+  simular();
+}
+function simular() {
+  var v = Number($('simValor').value) || 0, d = Number($('simDesc').value) || 0, n = Math.max(1, Math.round(Number($('simParc').value) || 1));
+  if (v <= 0) { $('meuSimRes').innerHTML = '<p class="e-vazio">Digite o valor para ver se cabe e se compensa parcelar.</p>'; return; }
+  if (meu.livre === null || meu.livre === undefined) { $('meuSimRes').innerHTML = ''; return; }
+  var desconto = v * d / 100, rende = v * SIM_RENDIMENTO * (n - 1) / 2, h;
+  if (v > meu.livre + 0.004) h = '<span class="e-neg"><b>Ainda não cabe.</b></span> Faltam <b>' + brl(v - Math.max(0, meu.livre)) + '</b> no Livre. Com R$ 300 por mês, dá em uns ' + Math.ceil((v - Math.max(0, meu.livre)) / 300) + ' ' + (Math.ceil((v - Math.max(0, meu.livre)) / 300) === 1 ? 'mês' : 'meses') + '. Se for urgente, a Reserva paga e a caixinha devolve depois.';
+  else if (n <= 1 || desconto >= rende) h = '<span class="e-pos"><b>Cabe. Pague à vista.</b></span> ' + (n > 1 ? 'O desconto (' + brl(desconto) + ') é maior que o rendimento de parcelar (' + brl(rende) + ').' : 'Depois da compra sobram ' + brl(meu.livre - v + desconto) + ' livres.');
+  else h = '<span class="e-pos"><b>Cabe. Parcele em ' + n + 'x sem juros.</b></span> O dinheiro rendendo na caixinha dá uns ' + brl(rende) + (desconto > 0 ? ', mais que o desconto de ' + brl(desconto) : '') + '. Lance como Compra parcelada: os ' + brl(v) + ' ficam comprometidos e sai ' + brl(v / n) + ' por mês.';
+  $('meuSimRes').innerHTML = h;
+}
+['simValor', 'simDesc', 'simParc'].forEach(function (id) { $(id).addEventListener('input', simular); });
 $('meuMovs').addEventListener('click', function (ev) { if (ev.target.id === 'meuMais') { meu.todas = true; desenharMeu(); } });
 $('meuNota').addEventListener('click', function (ev) {
   if (ev.target.id !== 'meuRepassar') return;
